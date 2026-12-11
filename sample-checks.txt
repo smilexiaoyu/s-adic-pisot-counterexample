@@ -1,0 +1,26 @@
+stage 0 level 0 N 0 k 10
+stage 1 level 1 N 10 k 19
+stage 2 level 3 N 39 k 47
+stage 3 level 7 N 125 k 132
+stage 4 level 15 N 382 k 388
+stage 5 level 31 N 1152 k 1157
+target 3.25 residual 4.2477e-53
+target 0.63196601125 residual 4.2477e-53
+target 3.5 residual 2.8318e-53
+target 0.88196601125 residual 2.8318e-53
+target 3.75 residual 1.4159e-53
+target 1.13196601125 residual 1.4159e-53
+harmonic 1 j 1 parent_max 6.280667e-19 bound 0.00310562
+harmonic 2 j 1 parent_max 3.466391e-18 bound 0.001846613
+harmonic 3 j 1 parent_max 1.190678e-17 bound 0.001362409
+harmonic 5 j 1 parent_max 5.235863e-17 bound 0.000928797
+harmonic 11 j 1 parent_max 1.196635e-16 bound 0.0005141665
+harmonic 100 j 1 parent_max 1.009981e-14 bound 9.820833e-5
+harmonic 7563 j 1 parent_max 4.358587e-12 bound 3.829374e-6
+harmonic 7564 j 2 parent_max 8.725016e-20 bound 3.828994e-6
+harmonic 10000 j 2 parent_max 2.528171e-20 bound 3.10562e-6
+harmonic 100000000 j 2 parent_max 4.597147e-23 bound 3.10562e-9
+harmonic 1000000000000 j 2 parent_max 2.738448e-30 bound 3.10562e-12
+variance 0.236067977499789696
+nonconstant point contribution at most 0.000057869254070698306
+distance squared at least 0.236010108245718998

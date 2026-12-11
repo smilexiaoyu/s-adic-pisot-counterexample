@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,fontspec,xcolor,geometry}
+\geometry{left=26mm,right=26mm,top=21mm,bottom=21mm}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus .6pt
+\pagestyle{empty}
+\definecolor{ink}{RGB}{19,54,78}
+\definecolor{pine}{RGB}{0,101,97}
+\newcommand{\topline}[1]{\noindent{\sffamily\color{pine}\small\bfseries 符号动力系统研究稿\hfill 2026 年 12 月 11 日\qquad #1 / 2}\par\vspace{-4pt}{\color{pine}\rule{\linewidth}{0.45pt}}\par}
+\newcommand{\tit}[1]{{\sffamily\color{ink}\bfseries\LARGE #1}\par\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\color{pine}\bfseries\large #1}\par}
+\newcommand{\la}{\lambda}
+\newcommand{\ph}{\varphi}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.29}
+\begin{document}
+\topline{1}
+\tit{一般 S-adic Pisot 猜想的二字母反例}
+Berthé、Steiner、Thuswaldner 于 2019 年发表的猜想 3.5 允许无限多个代换，只要求初始语言平衡。下面的例子满足全部假设，却出现两块不同的瓦片在开区间上重叠。第二页独立说明为什么纯离散谱也会失败。
+
+\sub{一套矩阵，两种尺度}
+取字母 \(a,b\)，令 \(\ph=(1+\sqrt5)/2\)，\(\la=1+\ph=\ph^2\)。对正整数 \(k\)，按字母分组，定义
+\[
+ B=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+ \tau_k(c)=a^{(B^k)_{ac}}b^{(B^k)_{bc}} .
+\]
+从空列表 \(D_0\) 出发，记 \(N_j\) 为 \(D_j\) 各项之和，置
+\[
+ k_j=N_j+10-j,\qquad D_{j+1}=D_j\,(k_j)\,D_j .
+\]
+极限指令的指数以 \(10,19,10,47,10,19,10,\ldots\) 开始。每个有限片段都会在后面的副本中反复出现。任一非空连续乘积都是 \(B^t\)，其中 \(t>0\)。它严格正，行列式为 1，两个特征值 \(\la^t,\la^{-t}\) 是互异的二次共轭数，故特征多项式不可约。
+
+\sub{初始语言为什么仍然平衡}
+定义偏差 \(\D(w)=|w|_a-\ph|w|_b\)。每次施加 \(\tau_k\)，偏差缩为原来的 \(\la^{-k}\)。记指令指数为 \(t_n\)，令 \(S_n=\sum_{i<n}t_i\)。在代换树上逐层追踪前缀的下一字母，第 \(n\) 层左侧兄弟的总贡献至多为 \(\ph^2\la^{t_n-S_n}\)。把所有副本都计入，得到
+\[
+ Q_j=\sum_{n<|D_j|}\la^{t_n-S_n},\qquad
+ Q_{j+1}=(1+\la^{-N_j-k_j})Q_j+\la^{10-j}.
+\]
+因 \(N_j\ge10j\)，乘法因子的累积乘积有界，新增项可求和。故前缀偏差一致有界，取两个前缀之差便控制全部因子。等长词的偏差之差恰为其 \(a\) 计数之差的 \(\la\) 倍。
+
+\sub{重叠发生在哪里}
+沿 \((\ph,1)\) 投影后，取坐标 \(x-\ph y\)。格向量 \((1,-1)\) 化为平移 \(\la\)。在第 \(j\) 步的中心插入处，可跳过 \(d_j\) 个 \(a\)，再选下一个 \(a\)，其他层选首字母。所得前缀的坐标为 \(\sum_j d_j\la^{-N_j}\)，每个有限选择都对应真实位置。
+
+对任意 \(x\in[0,4]\)，令 \(r_0=x\)，取 \(d_j=\lfloor\la^{N_j}r_j\rfloor\)，再令 \(r_{j+1}=r_j-d_j\la^{-N_j}\)。由 \(r_j\le4\la^{-j}\) 和 \((B^{k_j})_{aa}\ge\la^{k_j-2}\) 可知每步都选得到，且余量趋零。于是 \(a\) 子瓦片包含 \([0,4]\)，它与自身格平移均覆盖 \((3,4)\)。瓦片有界，故两者不同。\par 这一构造的关键在于，即使所有关联矩阵都来自同一个矩阵的幂，把字母排成长串也可以改变代换系统的谱。矩阵记录了字母的数量，却没有记录它们的排列顺序。
+\newpage
+\topline{2}
+\tit{为什么纯离散谱也失败}
+铺砌失败本身不能排除纯离散谱。这里用同一构造给出第二个证明。设 \(T\) 是移位，\(\mu\) 是唯一不变概率，\(W_n(c)\) 是前 \(n\) 层代换将 \(c\) 展开所得的词，\(h_n(c)\) 是它的长度。英文稿第 2 节给出了唯一遍历性的直接证明。
+
+\sub{长串限制全部可测特征值}
+设单位特征函数满足 \(f\circ T=e^{2\pi i\alpha} f\)。每个上层词内都有至少 \(\la^{t_n-2}\) 个连续的 \(W_n(c)\) 副本，两个字母都如此。对任意固定窗口长度，沿 \(l h_n(c)\) 平移时，只要 \(1\le l\le\lfloor\la^{t_n-2}/2\rfloor\)，窗口完全相同的点就占据一致的正比例。用有限窗口函数逼近 \(f\)，便得到所有这些倍数的相位同时趋于零。因此
+\[
+ \la^{t_n}\|\alpha h_n(c)\|_{\mathbb R/\mathbb Z}\longrightarrow0.
+\]
+令 \(z_n\) 为离 \(\alpha h_n\) 最近的整数向量。上式推出整数向量 \(z_{n+1}-B^{t_n}z_n\) 趋零，故最终恒为零。倒推并与扩张方向配对，得到
+\[
+ \alpha=z_a+(z_b-z_a)/\la,\quad z_a,z_b\in\mathbb Z .
+\]
+反过来，令 \(F(x)=\limsup_{l\to\infty}\D(x_{[0,l)})\)。平衡性保证它有界。由 \(F(Tx)=F(x)-\D(x_0)\) 可知 \(e^{-2\pi i F/\la}\) 实现了特征值 \(1/\la\)。
+
+\sub{这些特征函数解释不了一个字母}
+令 \(g=\one_{[a]}\)。固定 \(m\ge1\)，取使 \(2m\le\la^{N_j}\) 的最小 \(j\ge1\)。在第 \(|D_j|\) 层，每经过一个 \(c\) 型词，频率 \(m/\la\) 的相位增量模 1 等于 \(m\D(c)\la^{-N_j-1}\)。其绝对值小于 \(1/2\)，且至少为 \(m\la^{-N_j-1}\)。对连续重复的词求几何级数，按长度归一化，两个字母都给出同一上界。任意长因子至多损失两端的残块。故对相应的单位特征函数 \(f_m\)，有
+\[
+ |\langle g,f_m\rangle|\le\frac{\la^{j-7}}{2m}\le\la^{-6}m^{-3/4}.
+\]
+遍历性保证每个特征空间只有一维。设 \(V\) 为所有特征函数的闭线性张成空间，求和得到
+\[
+ \operatorname{dist}(g,V)^2
+ \ge\frac{\ph}{\la^2}-6\la^{-12}>0.2360 .
+\]
+所以移位不具有纯离散谱，也不可能与圆周平移测度共轭。
+
+\sub{核验范围与适用边界}
+Lean 4.36.0 已在二字母实坐标模型中证明几乎处处唯一覆盖失败。
+\par 形式化入口为 \texttt{SadicPisot.tiling\_counterexample}。
+\par 本页谱论部分为书面证明。此例使用无限代换集，尾语言的平衡常数趋向无穷，不影响要求尾层统一平衡的二字母定理，也不涉及固定代换猜想。
+
+{\small\color{pine}原文见 Annales de l’Institut Fourier 69 (2019)，第 1363 页，猜想 3.5。DOI 10.5802/aif.3273。}
+\end{document}
