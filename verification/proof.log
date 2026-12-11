@@ -1,0 +1,28 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'SadicPisot.binary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadicPisot.full_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadicPisot.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadicPisot.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadicPisot.stream_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SadicPisot.tiling_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 3288192 177478405 tiling.ndjson
+c466e0103af4fd0e6c69a4b5aac6e6dcc6b15639ced1b3f380d7048e4ce08b18  tiling.ndjson
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 32423 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 32422 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 32422 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice

@@ -1,0 +1,10 @@
+.lake/
+*.olean
+*.olean.*
+*.ir
+*.ilean
+*.ndjson
+__pycache__/
+*.aux
+*.log
+*.out

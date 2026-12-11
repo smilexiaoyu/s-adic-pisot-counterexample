@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\pdfgentounicode=1
+\hypersetup{pdftitle={A binary counterexample to the S-adic Pisot conjecture}}
+\definecolor{ink}{RGB}{19,54,78}
+\definecolor{pine}{RGB}{0,101,97}
+\pagestyle{empty}
+\linespread{1.075}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\sect}[2]{\par\vspace{6pt}{\large\bfseries\color{ink}#1\quad #2}\par\smallskip}
+\newcommand{\head}[1]{\par\smallskip{\bfseries\color{pine}#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\C}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\mat}{\begin{pmatrix}2&1\\1&1\end{pmatrix}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\mymat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\finish}{\hfill\(\square\)}
+\begin{document}
+{\color{ink}\bfseries\LARGE A binary counterexample to the\\[4pt]
+\(S\)-adic Pisot conjecture\par}
+\vspace{5pt}
+{\small\color{pine}Research manuscript for independent review \quad$\cdot$\quad 11 December 2026}\par
+\vspace{4pt}
+\textbf{Abstract.}
+We construct a recurrent sequence of positive binary substitutions whose incidence matrices are all powers of one unimodular Pisot matrix. Its language is balanced. A Rauzy subtile overlaps its first lattice translate on an interval. Independently, we compute the measurable eigenvalues and show that their eigenfunctions miss a positive part of the variance of a one-letter cylinder. This gives a counterexample to both assertions of Berth\'e, Steiner and Thuswaldner~[1, Conjecture~3.5] when the set of substitutions is allowed to be infinite.
+
+\sect{1}{The construction}
+Write \(\ph=(1+\sqrt5)/2,\ \la=1+\ph=\ph^2,\ B=\mat\).
+For \(k\ge1\), define a substitution on \(\{a,b\}\) by
+\[
+   \tau_k(c)=a^{(B^k)_{ac}}b^{(B^k)_{bc}}\qquad(c=a,b).
+\]
+The order in this formula matters. Each image consists of just two runs. Fix an integer \(H\ge10\). Construct finite lists of exponents by
+\begin{equation}
+ D_0=(),\qquad N_j=\sum_{t\in D_j}t,\qquad
+ k_j=N_j+H-j,\qquad D_{j+1}=D_j\,(k_j)\,D_j . \tag{1}
+\end{equation}
+The sum counts positions with multiplicity. The nested lists define an infinite directive sequence of exponents \(t_0,t_1,\ldots\). Put \(\sigma_n=\tau_{t_n}\), \(S_n=\sum_{i<n}t_i\), and \(n_j=|D_j|=2^j-1\). Thus
+\[
+ S_{n_j}=N_j,\quad t_{n_j}=k_j,\quad N_{j+1}=2N_j+k_j,\quad
+ N_j\ge Hj,\quad k_j\ge H .
+\]
+The last two inequalities follow together by induction. For \(H=10\) the first seven exponents are \(10,19,10,47,10,19,10\).
+
+\head{Theorem}
+For every \(H\ge10\) the directive sequence in (1) is primitive, algebraically irreducible and recurrent, with unimodular substitutions and balanced language. Its collection \(\C_{\one}\) fails to tile \(\one^\perp\). Its uniquely ergodic shift has eigenvalue group \(\la^{-1}\Z\bmod 1\) and fails to have pure discrete spectrum. In particular it is not measurably conjugate to a circle translation.
+
+\head{First checks}
+Every directive factor lies in some \(D_j\) and occurs in the second copy of \(D_i\) in \(D_{i+1}\) for every \(i\ge j\). Every nonempty matrix product is \(B^t\) with \(t>0\). It is positive with determinant one. Its characteristic polynomial is irreducible over \(\mathbb Q\), since \(\la^t,\la^{-t}\) are distinct quadratic conjugates. The two columns of \(B^{S_n}\) converge in direction to \(u=(\ph,1)^t\), giving the generalized Perron ray. These verifications concern every starting level.
+
+\head{Proof strategy}
+At each central insertion, the run length nearly compensates for all preceding contraction. The residual contribution is summable, yet it is large enough to fill the previous gaps in the subtile. For the spectral conclusion the same runs impose arithmetic restrictions on eigenvalues and permit cancellation at every admissible harmonic.
+
+\newpage
+\sect{2}{Balance and invariant measure}
+Use the composition order \(\sigma_{[r,n)}=\sigma_r\cdots\sigma_{n-1}\), and set
+\[
+ W_n(c)=\sigma_{[0,n)}(c),\qquad h_n(c)=|W_n(c)|,\qquad
+ \D(v)=|v|_a-\ph|v|_b .
+\]
+We also use \(\D(x,y)=x-\ph y\) on vectors. Since \((1,-\ph)B=\la^{-1}(1,-\ph)\),
+\begin{equation}
+ \D(\sigma_{[r,n)}v)=\la^{S_r-S_n}\D(v).
+ \tag{2}
+\end{equation}
+The following estimates will be useful throughout:
+\begin{equation}
+ (B^k)_{ic}\ge\la^{k-2}\quad(k\ge2),\qquad
+ \la^s/\ph\le |B^s e_c|_1\le\ph\la^s\quad(s\ge0).
+ \tag{3}
+\end{equation}
+Indeed \(B B^{k-2}B\) has each entry at least the sum of the entries of \(B^{k-2}\), which dominates its spectral radius. For the length bounds apply the positive left eigenvector \((\ph,1)\).
+
+\head{A summable discrepancy bound}
+Put \(Q_j=\sum_{n<n_j}\la^{t_n-S_n}\). The two copies in (1) give
+\begin{equation}
+ Q_{j+1}=(1+\la^{-N_j-k_j})Q_j+\la^{H-j}.
+ \tag{4}
+\end{equation}
+Since \(N_j+k_j\ge H(j+1)\), iteration bounds \(Q_j\) by
+\(\big(\sum_{i\ge0}\la^{H-i}\big)\exp(\sum_{i\ge0}\la^{-H(i+1)})\).
+In particular \(Q=\sum_{n\ge0}\la^{t_n-S_n}<\infty\).
+
+Take any proper prefix \(p\) of \(W_m(c)\) and trace the next letter up the substitution tree. At each level \(n<m\) the preceding siblings form a prefix of one \(\tau_{t_n}\)-image. Their expansion at the base contributes at most \(\ph^2\la^{t_n-S_n}\) in absolute discrepancy by (2)--(3). These expanded sibling words partition \(p\). A full prefix has absolute discrepancy at most \(\ph\) by (2). Thus all prefixes have absolute discrepancy bounded by \(A=\ph+\ph^2 Q\), and each factor has absolute discrepancy at most \(2A\). At equal lengths
+\[
+ \D(v)-\D(w)=\la(|v|_a-|w|_a).
+\]
+Both letter-count differences are bounded by \(4A/\la\), exactly the base-language balance required in [1].
+
+\head{Uniform frequencies}
+The words \(W_n(a)\) are nested prefixes of unbounded length. The same holds starting at any level, yielding compatible limit words. Every \(W_n(c)\) occurs in both \(W_{n+1}\)-words. Thus the limit word has exactly the language in [1, Section 2.2], and is uniformly recurrent. For any fixed \(n\), every sufficiently long legal word is a concatenation of complete \(W_n\)-words apart from two end fragments of total length at most \(2\max_c h_n(c)\). This follows by taking an occurrence in a sufficiently high supertile.
+
+For a fixed word of length \(r\), count occurrences internal to each \(W_n\)-word in \(W_m(c)\), \(m>n\). The count vector of the \(W_n\)-words is \(B^{S_m-S_n}e_c\). After normalization by \(h_m(c)\) it tends to \(u/(h_n^tu)\), where \(h_n\) is the column of heights. The omitted proportion is at most \((r-1)/\min_c h_n(c)\). Letting \(n\) grow gives a common limiting frequency for both types and, by the end-fragment bound, uniform convergence on all long legal words. Integrating cylinder averages gives unique ergodicity. Write \(\mu\) for the invariant probability. In particular \(\mu[a]=\ph/\la\) and \(\mu[b]=1/\la\).
+
+
+\newpage
+\sect{3}{Two distinct translates overlap on an interval}
+Let \(\pi\) project onto \(\one^\perp\) along \(u\), and let \(\ell(p)=(|p|_a,|p|_b)^t\). Since \(\D(u)=0\), we have \(\D(\pi\ell(p))=\D(p)\). The restriction of \(\D\) to \(\one^\perp\) is a linear isomorphism onto \(\R\). It sends the lattice generator \((1,-1)^t\) to \(\la\). Under this coordinate the subtile \(\cR(a)\) of [1, Sections 2.9--2.10] is
+\[
+ R_a=\overline{\{\D(p):pa\text{ is a prefix of the limit word}\}}.
+\]
+All images start with \(a\), so all compatible limit words have the nested prefixes \(W_n(a)\) and agree. Section 2 gives boundedness of \(R_a\).
+
+\head{Digit choice}
+Fix \(J\ge0\). For each \(0\le j<J\) choose an integer
+\(0\le d_j<(B^{k_j})_{aa}\). Then
+\begin{equation}
+ \sum_{0\le j<J} d_j\la^{-N_j}\ \in R_a .
+ \tag{5}
+\end{equation}
+Indeed start from \(a\) at level \(n_J\) and descend inside \(W_{n_J}(a)\). At level \(n_j\) choose the \((d_j+1)\)-st \(a\) in the initial run of \(\tau_{k_j}(a)\). At every other level take the first \(a\). Every choice leaves the child type equal to \(a\). By (2), skipping \(d_j\) copies of \(W_{n_j}(a)\) contributes precisely \(d_j\la^{-N_j}\). This proves (5) at actual prefix positions.
+
+\head{Filling the interval}
+For \(x\in[0,4]\), start with \(r_0=x\) and take
+\[
+ d_j=\lfloor \la^{N_j}r_j\rfloor,\qquad r_{j+1}=r_j-d_j\la^{-N_j}.
+\]
+Inductively \(0\le r_j\le4\la^{-j}\). In fact \(r_{j+1}<\la^{-N_j}\le 4\la^{-(j+1)}\) since \(N_j\ge j\) and \(\la<4\). At each step the digit is allowed, because
+\[
+  \la^{N_j} r_j\le 4\la^{N_j-j}<\la^{k_j-2}\le (B^{k_j})_{aa}.
+\]
+The remainders converge to zero. Closure in (5) gives \([0,4]\subset R_a\). Consequently \(R_a\) and \(\la+R_a\) both contain \((3,4)\). They are distinct since \(R_a\) is bounded and nonempty. Their intersection has positive length, contradicting the degree-one requirement of [1, Section 2.8]. \finish
+
+\head{Why the stronger hypothesis matters}
+At each fixed tail level \(r\), the shifted discrepancy sum is finite by multiplication by \(\la^{S_r}\). Thus the tail has the same letter frequencies. For \(n_{j-1}<r\le n_j\) the tail language contains the expansion to level \(r\) of the initial \(a\)-run of \(\tau_{k_j}(a)\). Its discrepancy is at least
+\[
+ \la^{k_j-2-(N_j-S_r)}=\la^{H-j-2+S_r}.
+\]
+This tends to infinity since \(S_r\ge N_{j-1}+k_{j-1}\). In any \(C\)-balanced tail, each length-\(l\) word has \(a\)-count within \(C\) of \(l\ph/\la\), by comparison with consecutive disjoint length-\(l\) words and averaging. Hence the optimal tail balance constants tend to infinity. The additional uniformity in [1, Theorem 3.1] and [2] is absent.
+
+\newpage
+\sect{4}{The measurable eigenvalues}
+We give a spectral argument independent of the tiling obstruction. Let \(T\) be the one-sided shift and write \(\ee(t)=\exp(2\pi i t)\). An eigenfunction \(f\) for \(\al\in\R/\Z\) satisfies \(f\circ T=\ee(\al)f\). Normalize it in \(L^2(\mu)\), so ergodicity gives \(|f|=1\) almost everywhere. The distance to the nearest integer is denoted by \(\norm{\cdot}_{\T}\).
+
+\head{Uniform agreement}
+Put \(L_n=\lfloor\la^{t_n-2}/2\rfloor\). Fix a window length \(R\ge1\), and take \(n\) so large that \(\min_c h_n(c)\ge R\). For either \(c\) and every \(1\le l\le L_n\), set \(q=l h_n(c)\). In each parent word \(W_{n+1}(d)\) there are \(r=(B^{t_n})_{cd}\) consecutive copies of \(W_n(c)\). At least
+\[
+ (r-l)h_n(c)-(R-1)\ \ge\ rh_n(c)/4
+\]
+positions have identical \(R\)-windows at offsets \(0\) and \(q\), both entirely in the run. Here \(l\le r/2\) and \(r\ge4\). By (3) their proportion in the parent is at least
+\[
+ \delta=\frac1{4\ph^2\la^2}>0 .
+\]
+For fixed \(n,c,l,R\), counting in complete parents of an arbitrarily long legal word and integrating the resulting averages gives \(\mu(E_q)\ge\delta\), where \(E_q=\{x:x_{[0,R)}=x_{[q,q+R)}\}\). The end fragments have vanishing relative length. The bound is independent of all four parameters.
+
+\head{From returns to arithmetic}
+For \(\eta>0\), approximate \(f\) in \(L^2\) to within \(\eta\) by a function \(F\) of the first \(R\) letters. On \(E_q\), \(F\circ T^q=F\). Invariance therefore gives
+\[
+ \sqrt{\delta}\,|\ee(q\al)-1|
+ \le \norm{\one_{E_q}(f\circ T^q-f)}_2\le2\eta.
+\]
+The same approximation works for all these \(l\). Thus
+\(\epsilon_n=\max_{1\le l\le L_n}\norm{l\al h_n(c)}_{\T}\to0\).
+When \(\epsilon_n<1/4\), choose representatives \(y_l\in[-\epsilon_n,\epsilon_n]\) of these multiples, with \(y_0=0\). Each \(y_l-y_{l-1}-y_1\) is an integer of absolute value at most \(3\epsilon_n<1\), so \(y_{L_n}=L_n y_1\). Since \(L_n\ge\la^{t_n-2}/4\), we obtain
+\begin{equation}
+ \la^{t_n}\norm{\al h_n(c)}_{\T}\longrightarrow 0\qquad(c=a,b).
+ \tag{6}
+\end{equation}
+
+Choose a real representative of \(\al\) and nearest integer vectors \(z_n\) to \(\al h_n\). By symmetry \(h_n=B^{S_n}\one\). By (6) and \(\norm{B^{t_n}}_2=\la^{t_n}\), the integer vector \(z_{n+1}-B^{t_n}z_n\) tends to zero. It vanishes eventually. Thus \(z=B^{-S_n}z_n\in\Z^2\) is eventually constant and \(B^{S_n}(\al\one-z)\to0\). Pairing with \(u\) gives
+\[
+ \al=(\ph z_a+z_b)/\la=z_a+(z_b-z_a)/\la .
+\]
+Conversely \(F_0(x)=\limsup_{l\to\infty}\D(x_{[0,l)})\) is bounded and measurable by Section 2. Since \(F_0(Tx)=F_0(x)-\D(x_0)\) and \(\D(x_0)\equiv1\bmod\la\), the function \(\ee(-F_0/\la)\) realizes the eigenvalue \(1/\la\). Its integer powers give the entire group.
+
+
+\newpage
+\sect{5}{A cylinder with positive continuous spectral mass}
+Let \(g=\one_{[a]}\) and \(p=\int g\,d\mu=\ph/\la\). For an integer \(m\ge1\) put \(\beta=m/\la\). For a finite word \(v\) define
+\[
+ G(v)=\sum_{s=0}^{|v|-1}\one_{\{v_s=a\}}\,\ee(-s\beta).
+\]
+Choose the \emph{least} \(j\ge1\) such that \(2m\le\la^{N_j}\), and let \(n=n_j\). As \(\D(v)=|v|-\la|v|_b\), equation (2) gives
+\[
+ \beta h_n(c)\equiv m\D(c)\la^{-N_j-1}\pmod 1 .
+\]
+Both representatives on the right have absolute value between \(m\la^{-N_j-1}\) and \(\ph/(2\la)<1/2\). In particular the lower bound applies to the distance to the nearest integer.
+
+\head{Cancellation on a run}
+For \(r=(B^{k_j})_{cd}\), a run contributes \(G(W_n(c))\) times a geometric sum, up to a unit phase. Using \(|\sin\pi x|\ge2\norm{x}_{\T}\) gives
+\[
+ \frac{|G(W_n(c)^r)|}{r h_n(c)}
+ \le\frac{1}{2r\norm{\beta h_n(c)}_{\T}}
+ \le\frac{\la^{N_j+1}}{2mr}
+ \le\frac{\la^{3+j-H}}{2m}.
+\]
+The normalized parent bound is a length-weighted average of the two run bounds. For \(j>1\), minimality gives \(2m>\la^{N_{j-1}}\) and \(N_{j-1}\ge4(j-1)\). Thus \(\la^j\le\la(2m)^{1/4}\), also valid for \(j=1\). Every parent satisfies
+\[
+ |G(W_{n+1}(d))|\le A_m h_{n+1}(d),\qquad
+ A_m=\la^{4-H}m^{-3/4}.
+\]
+By splitting any long legal \(v\) into parents we get
+\(|G(v)|\le A_m|v|+2\max_d h_{n+1}(d)\).
+We take the length limit at fixed \(m\). Negative harmonics follow by conjugation.
+
+\head{Projection onto the eigenfunctions}
+Write \(U f=f\circ T\), with inner product linear in the first variable. If \(Uf_m=\ee(\beta)f_m\) and \(\norm{f_m}_2=1\), the isometry property gives
+\[
+ \langle g,f_m\rangle
+ =\left\langle \frac1M\sum_{s=0}^{M-1}\ee(-s\beta)U^s g,f_m\right\rangle .
+\]
+By the uniform word estimate, letting \(M\to\infty\) bounds its modulus by \(A_{|m|}\) for each \(m\ne0\). Ergodicity makes each eigenspace simple, since the ratio of two normalized eigenfunctions for the same eigenvalue is invariant. Distinct harmonics are orthogonal. For their closed span \(V\), Section 4 now gives
+\begin{equation}
+ \operatorname{dist}(g,V)^2
+ \ \ge\ \frac{\ph}{\la^2}-2\la^{8-2H}\sum_{m\ge1}m^{-3/2}
+ \ \ge\ \frac{\ph}{\la^2}-6\la^{8-2H}>0 .
+ \tag{7}
+\end{equation}
+Here \(\sum m^{-3/2}\le1+\int_1^\infty t^{-3/2}dt=3\), and \(H\ge10\). This excludes pure discrete spectrum and hence measurable conjugacy to a circle translation. \finish
+
+
+\newpage
+\sect{6}{Scope, interpretation and verification}
+
+\head{How much is missed}
+At \(H=10\), the variance in (7) is \(\ph/\la^2\simeq0.23606798\), while the nonconstant point spectrum accounts for at most \(6\la^{-12}<0.000058\). The squared distance from \(g\) to \(V\) therefore exceeds \(0.2360\). Allowing \(H\) to increase keeps the letter frequencies and eigenvalue group fixed while making the upper bound on the nonconstant point contribution arbitrarily small.
+
+For clarity, the continuous spectral mass interpretation can be taken on the stationary two-sided extension. Any eigenfunction there is approximable by functions of coordinates \([-R,R]\). Shifting such an approximation by \(R\) and multiplying by the inverse eigenphase gives an equally good approximation using only coordinates \([0,2R]\). Thus every eigenfunction belongs to the closed future subspace, and the extension adds no point mass for \(g\). By the spectral theorem for the two-sided unitary shift the squared distance in (7) is the continuous part of the spectral measure of \(g\). No distinction between singular and absolutely continuous components is claimed.
+
+\head{What changes with the hypotheses}
+The alphabet has two letters. The set of substitutions is countably infinite, with unbounded image lengths. Although each matrix is a power of \(B\), the sorted substitutions need not be powers of any one word morphism. Recurrence concerns the substitutions themselves. The necessary scale separation is visible directly in (4): the newly inserted run costs \(\la^{H-j}\) at level zero and has at least \(\la^{N_j+H-j-2}\) copies at its own level. This permits both bounded base discrepancy and strong Fourier cancellation. The example leaves the finite-set version and the extra tail-uniformity version untouched.
+
+\head{What is checked in Lean}
+The accompanying files use \(H=10\). They encode \(a,b\) by two Boolean values and the directive by natural exponents. The proofs compute actual word counts and certify positivity, determinant one, the absence of an integer root for the monic quadratic of every nonempty product, recurrence, balance, interval overlap with a distinct translate and failure of almost-everywhere unique coverage for the one-dimensional collection. The identification with [1] uses the rational root theorem, the common Perron ray, and the one-dimensional projection coordinate in Section 3. The spectral proof in Sections 4--5 is a separate mathematical argument. The main declaration is \texttt{SadicPisot.tiling\_counterexample}. The source package records the precise formal statements and replay procedure.
+
+\sect{}{References}
+\small
+[1]\quad V. Berth\'e, W. Steiner and J. M. Thuswaldner,
+\emph{Geometry, dynamics, and arithmetic of \(S\)-adic shifts},
+Annales de l'Institut Fourier \textbf{69} (2019), 1347--1409.
+\href{https://doi.org/10.5802/aif.3273}{doi:10.5802/aif.3273}.
+See especially Conjecture 3.5, p.~1363, and Sections 2.1--2.4, 2.8--2.10.
+
+[2]\quad V. Berth\'e, M. Minervino, W. Steiner and J. M. Thuswaldner,
+\emph{The \(S\)-adic Pisot conjecture on two letters},
+Topology and its Applications \textbf{205} (2016), 47--57.
+\href{https://doi.org/10.1016/j.topol.2016.01.019}{doi:10.1016/j.topol.2016.01.019}.
+\end{document}

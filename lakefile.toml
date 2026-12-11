@@ -1,0 +1,14 @@
+name = "SadicPisot"
+defaultTargets = ["SadicPisot"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "SadicPisot"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
